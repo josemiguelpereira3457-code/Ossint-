@@ -1,0 +1,17 @@
+{
+  "name": "Privacy OSINT",
+  "short_name": "Privacy OSINT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050a09",
+  "theme_color": "#07110f",
+  "description": "Centro de análisis de información pública y auditorías autorizadas.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="Privacy OSINT — centro de análisis de información pública y auditorías autorizadas.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Privacy OSINT</title>
+  <style>
+    :root{--bg:#050a09;--panel:#0a1411;--panel2:#0e1c17;--line:#18352a;--green:#54f5a5;--cyan:#42d9e8;--muted:#88a99a;--text:#e5fff1;--danger:#ff6b78;--yellow:#f5d36a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#123b2a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+    aside{background:#07100d;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+    .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px}.logo{width:36px;height:36px;border:1px solid var(--green);border-radius:10px;display:grid;place-items:center;color:var(--green);box-shadow:0 0 18px #54f5a533;font-weight:900}
+    .brand strong{letter-spacing:1.4px;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+    .nav-label{color:#557568;font-size:10px;letter-spacing:2px;padding:14px 10px 7px}.nav button{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:#9ab9aa;padding:11px 12px;border-radius:9px;margin:2px 0;display:flex;gap:11px;align-items:center}
+    .nav button:hover,.nav button.active{background:#10241a;border-color:#1e4a35;color:var(--green)}.nav .ico{width:19px;text-align:center;color:var(--cyan)}
+    .sidefoot{margin:22px 7px 0;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:11px}
+    main{padding:24px clamp(16px,3vw,42px) 60px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:26px}
+    .eyebrow{color:var(--green);font-size:11px;letter-spacing:2px}.top h1{margin:3px 0;font-size:clamp(23px,3vw,32px)}.status{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:8px 12px}
+    .status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--yellow);margin-right:8px;box-shadow:0 0 9px currentColor}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,#0d1b15,#08110e);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}
+    .span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
+    .metric{font-size:28px;font-weight:750;color:var(--green);margin-top:7px}.muted{color:var(--muted)}.card h2,.card h3{margin:0 0 12px}.card h2{font-size:17px}.card h3{font-size:14px}.small{font-size:12px}
+    .btn{background:#123322;border:1px solid #286443;color:var(--green);padding:10px 14px;border-radius:9px;font-weight:650}.btn:hover{background:#19452d}.btn.secondary{background:#0b1914;border-color:var(--line);color:#b5d6c5}.btn.danger{border-color:#69323a;color:#ff9ba4;background:#261116}.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+    input,select,textarea{width:100%;background:#050d0a;color:var(--text);border:1px solid #214535;border-radius:8px;padding:11px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #42d9e822}
+    label{display:block;color:#9ab9aa;font-size:12px;margin:10px 0 6px}.field{margin-bottom:10px}.module-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.module{padding:12px;border:1px solid var(--line);border-radius:10px;background:#09140f}.module strong{display:block;font-size:13px}.module small{color:var(--muted)}.pill{font-size:10px;padding:3px 7px;border-radius:20px;border:1px solid #286443;color:var(--green);float:right}
+    .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tab{border:1px solid var(--line);background:#09140f;color:#9ab9aa;padding:8px 12px;border-radius:8px}.tab.active{color:var(--cyan);border-color:#28717a;background:#0c2021}
+    .rowitem{padding:11px 0;border-bottom:1px solid #142a20;display:flex;justify-content:space-between;gap:12px}.rowitem:last-child{border:0}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #244535;border-radius:10px}
+    .notice{border-left:3px solid var(--cyan);padding:10px 12px;background:#0b1c1d;color:#a9d9dc;border-radius:5px;font-size:12px}.warning{border-left-color:var(--yellow);background:#201b0b;color:#e8d69b}
+    .hidden{display:none!important}.page{display:none}.page.active{display:block}.case-actions{display:flex;gap:6px;flex-wrap:wrap}.tag{color:var(--cyan);font-size:11px}.footer-note{color:#5d7e6d;font-size:11px;margin-top:22px}
+    @media(max-width:850px){.app{grid-template-columns:1fr}aside{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:3px 6px 10px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px;font-size:12px}.nav .ico{display:none}main{padding:18px 13px 40px}.span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}.module-list{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">P/</div><div><strong>PRIVACY OSINT</strong><small>PUBLIC INTELLIGENCE</small></div></div>
+    <div class="nav-label">CENTRO DE CONTROL</div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+      <button data-page="investigations"><span class="ico">⌕</span>Investigaciones</button>
+      <button data-page="ultra"><span class="ico">◈</span>ULTRA MODE</button>
+      <button data-page="modules"><span class="ico">▧</span>Módulos</button>
+      <button data-page="reports"><span class="ico">⇩</span>Informes</button>
+      <button data-page="settings"><span class="ico">⚙</span>Configuración</button>
+    </nav>
+    <div class="sidefoot">V1.0 · BUILD INICIAL<br><span style="color:var(--green)">●</span> Motor independiente disponible<br><span style="color:var(--yellow)">●</span> Termux pendiente de conexión</div>
+  </aside>
+  <main>
+    <header class="top"><div><div class="eyebrow">SECURE RESEARCH ENVIRONMENT</div><h1 id="pageTitle">Dashboard</h1><div class="muted small" id="pageSub">Centro de operaciones de Privacy OSINT</div></div><div class="status" id="engineStatus">Termux sin conectar</div></header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="grid">
+        <div class="card span3"><div class="muted small">INVESTIGACIONES</div><div class="metric" id="countCases">0</div><div class="small muted">Expedientes guardados</div></div>
+        <div class="card span3"><div class="muted small">ESPACIOS DE TRABAJO</div><div class="metric" id="countSpaces">1</div><div class="small muted">Organización local</div></div>
+        <div class="card span3"><div class="muted small">MÓDULOS ACTIVOS</div><div class="metric" id="countModules">10</div><div class="small muted">Catálogo inicial</div></div>
+        <div class="card span3"><div class="muted small">INFORMES</div><div class="metric" id="countReports">0</div><div class="small muted">Exportaciones creadas</div></div>
+        <div class="card span7"><h2>Acceso rápido</h2><div class="btnrow"><button class="btn" data-go="investigations">＋ Nueva investigación</button><button class="btn secondary" data-go="ultra">Abrir ULTRA MODE</button><button class="btn secondary" data-go="modules">Ver módulos</button></div><div class="notice" style="margin-top:16px">Privacy OSINT está preparado para trabajar con información pública y auditorías de activos propios o autorizados.</div></div>
+        <div class="card span5"><h2>Estado de motores</h2><div class="rowitem"><span>Motor independiente</span><span class="tag">● Disponible</span></div><div class="rowitem"><span>Motor Bash / Termux</span><span class="muted">○ No conectado</span></div><div class="rowitem"><span>Almacenamiento local</span><span class="tag">● Activo</span></div></div>
+        <div class="card span12"><h2>Actividad reciente</h2><div id="activityList" class="empty">Todavía no hay actividad. Crea tu primera investigación.</div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-investigations">
+      <div class="grid">
+        <div class="card span5"><h2>Nueva investigación</h2><div class="field"><label>Nombre del expediente</label><input id="caseName" placeholder="Ej. Auditoría de mi dominio"></div><div class="field"><label>Espacio de trabajo</label><select id="caseSpace"><option value="Principal">Principal</option></select></div><div class="field"><label>Tipo</label><select id="caseType"><option>Auditoría propia</option><option>Investigación de información pública</option><option>Auditoría de infraestructura autorizada</option></select></div><button class="btn" id="createCase">Crear expediente</button></div>
+        <div class="card span7"><h2>Expedientes</h2><div id="caseList" class="empty">No hay investigaciones guardadas.</div></div>
+        <div class="card span12"><h2>Espacios de trabajo</h2><div class="field"><label>Crear espacio nuevo</label><div class="btnrow"><input id="spaceName" placeholder="Nombre del espacio"><button class="btn" id="createSpace">Crear</button></div></div><div id="spaceList" class="small muted"></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-ultra">
+      <div class="card"><h2>ULTRA MODE</h2><p class="muted small">Análisis coordinado de fuentes públicas. Selecciona el alcance y registra el objetivo autorizado.</p>
+        <div class="tabs"><button class="tab active" data-ultra="user">ULTRA USER</button><button class="tab" data-ultra="infra">ULTRA INFRA</button></div>
+        <div id="ultraUser"><div class="notice">Para revisar tu propia presencia pública o cuentas cuyo análisis tienes autorización para realizar. No accede a cuentas privadas ni revela datos ocultos.</div><div class="field"><label>Usuario o identificador público</label><input id="userTarget" placeholder="Ej. nombre_de_usuario"></div><div class="field"><label>Contexto / autorización</label><textarea id="userContext" rows="2" placeholder="Describe brevemente qué deseas auditar"></textarea></div><button class="btn" id="runUser">Preparar auditoría USER</button></div>
+        <div id="ultraInfra" class="hidden"><div class="notice">Auditoría técnica de dominios, sitios y servidores propios o autorizados.</div><div class="field"><label>Dominio o sitio web</label><input id="infraTarget" placeholder="ejemplo.com"></div><div class="field"><label>Contexto / autorización</label><textarea id="infraContext" rows="2" placeholder="Describe el activo y tu autorización"></textarea></div><button class="btn" id="runInfra">Preparar auditoría INFRA</button></div>
+        <div class="tabs" id="resultTabs"><button class="tab active" data-result="summary">Resumen</button><button class="tab" data-result="details">Detalles</button><button class="tab" data-result="evidence">Evidencias</button><button class="tab" data-result="conclusions">Conclusiones</button></div>
+        <div id="ultraResult" class="empty">Los resultados aparecerán aquí cuando se conecten los motores de análisis.</div>
+      </div>
+    </section>
+
+    <section class="page" id="page-modules">
+      <div class="card"><h2>Catálogo de módulos</h2><p class="muted small">Los módulos se pueden activar o desactivar. La actualización individual se habilitará al conectar el gestor de módulos.</p><div class="module-list" id="moduleList"></div></div>
+    </section>
+
+    <section class="page" id="page-reports">
+      <div class="grid"><div class="card span6"><h2>Exportar expediente</h2><label>Selecciona investigación</label><select id="reportCase"></select><div class="btnrow" style="margin-top:12px"><button class="btn" data-export="json">JSON</button><button class="btn" data-export="txt">TXT</button><button class="btn" data-export="csv">CSV</button><button class="btn secondary" data-export="pdf">PDF / Imprimir</button></div><p class="muted small">Los informes incluyen los datos registrados en la aplicación; no inventan resultados de consultas externas.</p></div><div class="card span6"><h2>Historial de exportaciones</h2><div id="reportHistory" class="empty">Todavía no hay exportaciones.</div></div></div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="grid"><div class="card span6"><h2>Preferencias</h2><div class="rowitem"><span>Almacenamiento local</span><span class="tag">Activo</span></div><div class="rowitem"><span>Conexión Termux</span><span class="muted">Pendiente</span></div><div class="rowitem"><span>Modo sin conexión</span><span class="tag">Preparado</span></div></div><div class="card span6"><h2>Copias de seguridad</h2><p class="muted small">Exporta los expedientes y espacios de trabajo guardados en este dispositivo.</p><div class="btnrow"><button class="btn" id="backupExport">Exportar copia JSON</button><button class="btn secondary" id="backupImport">Importar copia</button><input type="file" id="backupFile" accept="application/json" class="hidden"></div></div><div class="card span12"><h2>Conexión con Termux</h2><div class="notice warning">La PWA no ejecuta scripts locales directamente. La integración requerirá un puente local autenticado y limitado a operaciones permitidas; nunca se expondrá un terminal de comandos arbitrarios.</div><p class="muted small">Estado actual: interfaz preparada, puente todavía no implementado.</p></div></div>
+    </section>
+    <div class="footer-note">PRIVACY OSINT · V1.0 · Uso responsable: información pública y activos propios o autorizados.</div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
