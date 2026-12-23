@@ -43,3 +43,30 @@ document.getElementById("backupImport").onclick=()=>document.getElementById("bac
 document.getElementById("backupFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data.cases)||!Array.isArray(data.spaces))throw Error();if(confirm("¿Importar y reemplazar los datos locales actuales?")){state={...state,...data};log("Copia de seguridad importada");save();alert("Copia importada.")}}catch{alert("El archivo no parece una copia válida de Privacy OSINT.")}e.target.value=""};
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 render();
+
+// Conectividad del servidor local: no implica que los motores OSINT estén activos.
+async function checkLocalServer() {
+  const status = document.getElementById("engineStatus");
+  if (!status) return;
+
+  try {
+    const response = await fetch("/api/health", {
+      method: "GET",
+      cache: "no-store"
+    });
+
+    if (!response.ok) throw new Error("Servidor no disponible");
+
+    const data = await response.json();
+    if (data.status !== "online" && data.estado !== "en línea") throw new Error("Estado inválido");
+
+    status.textContent = "Termux · Servidor online";
+    status.style.color = "var(--green)";
+  } catch {
+    status.textContent = "Termux · Sin conexión";
+    status.style.color = "var(--yellow)";
+  }
+}
+
+checkLocalServer();
+setInterval(checkLocalServer, 10000);
