@@ -7,6 +7,7 @@
   <meta name="description" content="Privacy OSINT — centro de análisis de información pública y auditorías autorizadas.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <title>Privacy OSINT</title>
   <style>
     :root{--bg:#050a09;--panel:#0a1411;--panel2:#0e1c17;--line:#18352a;--green:#54f5a5;--cyan:#42d9e8;--muted:#88a99a;--text:#e5fff1;--danger:#ff6b78;--yellow:#f5d36a}
@@ -37,8 +38,16 @@
 <body>
 <div class="app">
   <aside>
-    <div class="brand"><div class="logo">P/</div><div><strong>PRIVACY OSINT</strong><small>PUBLIC INTELLIGENCE</small></div></div>
+    <div class="brand">
+      <div class="logo">P/</div>
+      <div>
+        <strong>PRIVACY OSINT</strong>
+        <small>PUBLIC INTELLIGENCE</small>
+      </div>
+    </div>
+
     <div class="nav-label">CENTRO DE CONTROL</div>
+
     <nav class="nav" id="nav">
       <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
       <button data-page="investigations"><span class="ico">⌕</span>Investigaciones</button>
@@ -47,55 +56,271 @@
       <button data-page="reports"><span class="ico">⇩</span>Informes</button>
       <button data-page="settings"><span class="ico">⚙</span>Configuración</button>
     </nav>
-    <div class="sidefoot">V1.0 · BUILD INICIAL<br><span style="color:var(--green)">●</span> Motor independiente disponible<br><span style="color:var(--yellow)">●</span> Termux pendiente de conexión</div>
+
+    <div class="sidefoot">
+      V1.0 · BUILD INICIAL<br>
+      <span style="color:var(--green)">●</span> Motor independiente disponible<br>
+      <span style="color:var(--yellow)">●</span> Servidor local pendiente
+    </div>
   </aside>
+
   <main>
-    <header class="top"><div><div class="eyebrow">SECURE RESEARCH ENVIRONMENT</div><h1 id="pageTitle">Dashboard</h1><div class="muted small" id="pageSub">Centro de operaciones de Privacy OSINT</div></div><div class="status" id="engineStatus">Termux sin conectar</div></header>
+    <header class="top">
+      <div>
+        <div class="eyebrow">SECURE RESEARCH ENVIRONMENT</div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="muted small" id="pageSub">Centro de operaciones de Privacy OSINT</div>
+      </div>
+      <div class="status" id="engineStatus">Servidor local · conectando</div>
+    </header>
 
     <section class="page active" id="page-dashboard">
       <div class="grid">
-        <div class="card span3"><div class="muted small">INVESTIGACIONES</div><div class="metric" id="countCases">0</div><div class="small muted">Expedientes guardados</div></div>
-        <div class="card span3"><div class="muted small">ESPACIOS DE TRABAJO</div><div class="metric" id="countSpaces">1</div><div class="small muted">Organización local</div></div>
-        <div class="card span3"><div class="muted small">MÓDULOS ACTIVOS</div><div class="metric" id="countModules">10</div><div class="small muted">Catálogo inicial</div></div>
-        <div class="card span3"><div class="muted small">INFORMES</div><div class="metric" id="countReports">0</div><div class="small muted">Exportaciones creadas</div></div>
-        <div class="card span7"><h2>Acceso rápido</h2><div class="btnrow"><button class="btn" data-go="investigations">＋ Nueva investigación</button><button class="btn secondary" data-go="ultra">Abrir ULTRA MODE</button><button class="btn secondary" data-go="modules">Ver módulos</button></div><div class="notice" style="margin-top:16px">Privacy OSINT está preparado para trabajar con información pública y auditorías de activos propios o autorizados.</div></div>
-        <div class="card span5"><h2>Estado de motores</h2><div class="rowitem"><span>Motor independiente</span><span class="tag">● Disponible</span></div><div class="rowitem"><span>Motor Bash / Termux</span><span class="muted">○ No conectado</span></div><div class="rowitem"><span>Almacenamiento local</span><span class="tag">● Activo</span></div></div>
-        <div class="card span12"><h2>Actividad reciente</h2><div id="activityList" class="empty">Todavía no hay actividad. Crea tu primera investigación.</div></div>
+        <div class="card span3">
+          <div class="muted small">INVESTIGACIONES</div>
+          <div class="metric" id="countCases">0</div>
+          <div class="small muted">Expedientes guardados</div>
+        </div>
+
+        <div class="card span3">
+          <div class="muted small">ESPACIOS DE TRABAJO</div>
+          <div class="metric" id="countSpaces">1</div>
+          <div class="small muted">Organización local</div>
+        </div>
+
+        <div class="card span3">
+          <div class="muted small">MÓDULOS ACTIVOS</div>
+          <div class="metric" id="countModules">10</div>
+          <div class="small muted">Catálogo inicial</div>
+        </div>
+
+        <div class="card span3">
+          <div class="muted small">INFORMES</div>
+          <div class="metric" id="countReports">0</div>
+          <div class="small muted">Exportaciones creadas</div>
+        </div>
+
+        <div class="card span7">
+          <h2>Acceso rápido</h2>
+          <div class="btnrow">
+            <button class="btn" data-go="investigations">＋ Nueva investigación</button>
+            <button class="btn secondary" data-go="ultra">Abrir ULTRA MODE</button>
+            <button class="btn secondary" data-go="modules">Ver módulos</button>
+          </div>
+          <div class="notice" style="margin-top:16px">
+            Privacy OSINT está preparado para trabajar con información pública
+            y auditorías de activos propios o autorizados.
+          </div>
+        </div>
+
+        <div class="card span5">
+          <h2>Estado de motores</h2>
+          <div class="rowitem"><span>Motor independiente</span><span class="tag">● Disponible</span></div>
+          <div class="rowitem"><span>Servidor local</span><span class="muted">○ No conectado</span></div>
+          <div class="rowitem"><span>Almacenamiento local</span><span class="tag">● Activo</span></div>
+        </div>
+
+        <div class="card span12">
+          <h2>Actividad reciente</h2>
+          <div id="activityList" class="empty">
+            Todavía no hay actividad. Crea tu primera investigación.
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="page" id="page-investigations">
       <div class="grid">
-        <div class="card span5"><h2>Nueva investigación</h2><div class="field"><label>Nombre del expediente</label><input id="caseName" placeholder="Ej. Auditoría de mi dominio"></div><div class="field"><label>Espacio de trabajo</label><select id="caseSpace"><option value="Principal">Principal</option></select></div><div class="field"><label>Tipo</label><select id="caseType"><option>Auditoría propia</option><option>Investigación de información pública</option><option>Auditoría de infraestructura autorizada</option></select></div><button class="btn" id="createCase">Crear expediente</button></div>
-        <div class="card span7"><h2>Expedientes</h2><div id="caseList" class="empty">No hay investigaciones guardadas.</div></div>
-        <div class="card span12"><h2>Espacios de trabajo</h2><div class="field"><label>Crear espacio nuevo</label><div class="btnrow"><input id="spaceName" placeholder="Nombre del espacio"><button class="btn" id="createSpace">Crear</button></div></div><div id="spaceList" class="small muted"></div></div>
+        <div class="card span5">
+          <h2>Nueva investigación</h2>
+
+          <div class="field">
+            <label>Nombre del expediente</label>
+            <input id="caseName" placeholder="Ej. Auditoría de mi dominio">
+          </div>
+
+          <div class="field">
+            <label>Espacio de trabajo</label>
+            <select id="caseSpace">
+              <option value="Principal">Principal</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Tipo</label>
+            <select id="caseType">
+              <option>Auditoría propia</option>
+              <option>Investigación de información pública</option>
+              <option>Auditoría de infraestructura autorizada</option>
+            </select>
+          </div>
+
+          <button class="btn" id="createCase">Crear expediente</button>
+        </div>
+
+        <div class="card span7">
+          <h2>Expedientes</h2>
+          <div id="caseList" class="empty">No hay investigaciones guardadas.</div>
+        </div>
+
+        <div class="card span12">
+          <h2>Espacios de trabajo</h2>
+          <div class="field">
+            <label>Crear espacio nuevo</label>
+            <div class="btnrow">
+              <input id="spaceName" placeholder="Nombre del espacio">
+              <button class="btn" id="createSpace">Crear</button>
+            </div>
+          </div>
+          <div id="spaceList" class="small muted"></div>
+        </div>
       </div>
     </section>
 
     <section class="page" id="page-ultra">
-      <div class="card"><h2>ULTRA MODE</h2><p class="muted small">Análisis coordinado de fuentes públicas. Selecciona el alcance y registra el objetivo autorizado.</p>
-        <div class="tabs"><button class="tab active" data-ultra="user">ULTRA USER</button><button class="tab" data-ultra="infra">ULTRA INFRA</button></div>
-        <div id="ultraUser"><div class="notice">Para revisar tu propia presencia pública o cuentas cuyo análisis tienes autorización para realizar. No accede a cuentas privadas ni revela datos ocultos.</div><div class="field"><label>Usuario o identificador público</label><input id="userTarget" placeholder="Ej. nombre_de_usuario"></div><div class="field"><label>Contexto / autorización</label><textarea id="userContext" rows="2" placeholder="Describe brevemente qué deseas auditar"></textarea></div><button class="btn" id="runUser">Preparar auditoría USER</button></div>
-        <div id="ultraInfra" class="hidden"><div class="notice">Auditoría técnica de dominios, sitios y servidores propios o autorizados.</div><div class="field"><label>Dominio o sitio web</label><input id="infraTarget" placeholder="ejemplo.com"></div><div class="field"><label>Contexto / autorización</label><textarea id="infraContext" rows="2" placeholder="Describe el activo y tu autorización"></textarea></div><button class="btn" id="runInfra">Preparar auditoría INFRA</button></div>
-        <div class="tabs" id="resultTabs"><button class="tab active" data-result="summary">Resumen</button><button class="tab" data-result="details">Detalles</button><button class="tab" data-result="evidence">Evidencias</button><button class="tab" data-result="conclusions">Conclusiones</button></div>
-        <div id="ultraResult" class="empty">Los resultados aparecerán aquí cuando se conecten los motores de análisis.</div>
+      <div class="card">
+        <h2>ULTRA MODE</h2>
+        <p class="muted small">
+          Análisis coordinado de fuentes públicas. Selecciona el alcance
+          y registra el objetivo autorizado.
+        </p>
+
+        <div class="tabs">
+          <button class="tab active" data-ultra="user">ULTRA USER</button>
+          <button class="tab" data-ultra="infra">ULTRA INFRA</button>
+        </div>
+
+        <div id="ultraUser">
+          <div class="notice">
+            Para revisar tu propia presencia pública o cuentas cuyo análisis
+            tienes autorización para realizar. No accede a cuentas privadas
+            ni revela datos ocultos.
+          </div>
+
+          <div class="field">
+            <label>Usuario o identificador público</label>
+            <input id="userTarget" placeholder="Ej. nombre_de_usuario">
+          </div>
+
+          <div class="field">
+            <label>Contexto / autorización</label>
+            <textarea id="userContext" rows="2" placeholder="Describe brevemente qué deseas auditar"></textarea>
+          </div>
+
+          <button class="btn" id="runUser">Preparar auditoría USER</button>
+        </div>
+
+        <div id="ultraInfra" class="hidden">
+          <div class="notice">
+            Auditoría técnica de dominios, sitios y servidores propios o autorizados.
+          </div>
+
+          <div class="field">
+            <label>Dominio o sitio web</label>
+            <input id="infraTarget" placeholder="ejemplo.com">
+          </div>
+
+          <div class="field">
+            <label>Contexto / autorización</label>
+            <textarea id="infraContext" rows="2" placeholder="Describe el activo y tu autorización"></textarea>
+          </div>
+
+          <button class="btn" id="runInfra">Preparar auditoría INFRA</button>
+        </div>
+
+        <div class="tabs" id="resultTabs">
+          <button class="tab active" data-result="summary">Resumen</button>
+          <button class="tab" data-result="details">Detalles</button>
+          <button class="tab" data-result="evidence">Evidencias</button>
+          <button class="tab" data-result="conclusions">Conclusiones</button>
+        </div>
+
+        <div id="ultraResult" class="empty">
+          Los resultados aparecerán aquí cuando se conecten los motores de análisis.
+        </div>
       </div>
     </section>
 
     <section class="page" id="page-modules">
-      <div class="card"><h2>Catálogo de módulos</h2><p class="muted small">Los módulos se pueden activar o desactivar. La actualización individual se habilitará al conectar el gestor de módulos.</p><div class="module-list" id="moduleList"></div></div>
+      <div class="card">
+        <h2>Catálogo de módulos</h2>
+        <p class="muted small">
+          Los módulos se pueden activar o desactivar. La actualización individual
+          se habilitará al conectar el gestor de módulos.
+        </p>
+        <div class="module-list" id="moduleList"></div>
+      </div>
     </section>
 
     <section class="page" id="page-reports">
-      <div class="grid"><div class="card span6"><h2>Exportar expediente</h2><label>Selecciona investigación</label><select id="reportCase"></select><div class="btnrow" style="margin-top:12px"><button class="btn" data-export="json">JSON</button><button class="btn" data-export="txt">TXT</button><button class="btn" data-export="csv">CSV</button><button class="btn secondary" data-export="pdf">PDF / Imprimir</button></div><p class="muted small">Los informes incluyen los datos registrados en la aplicación; no inventan resultados de consultas externas.</p></div><div class="card span6"><h2>Historial de exportaciones</h2><div id="reportHistory" class="empty">Todavía no hay exportaciones.</div></div></div>
+      <div class="grid">
+        <div class="card span6">
+          <h2>Exportar expediente</h2>
+          <label>Selecciona investigación</label>
+          <select id="reportCase"></select>
+
+          <div class="btnrow" style="margin-top:12px">
+            <button class="btn" data-export="json">JSON</button>
+            <button class="btn" data-export="txt">TXT</button>
+            <button class="btn" data-export="csv">CSV</button>
+            <button class="btn secondary" data-export="pdf">PDF / Imprimir</button>
+          </div>
+
+          <p class="muted small">
+            Los informes incluyen los datos registrados en la aplicación;
+            no inventan resultados de consultas externas.
+          </p>
+        </div>
+
+        <div class="card span6">
+          <h2>Historial de exportaciones</h2>
+          <div id="reportHistory" class="empty">Todavía no hay exportaciones.</div>
+        </div>
+      </div>
     </section>
 
     <section class="page" id="page-settings">
-      <div class="grid"><div class="card span6"><h2>Preferencias</h2><div class="rowitem"><span>Almacenamiento local</span><span class="tag">Activo</span></div><div class="rowitem"><span>Conexión Termux</span><span class="muted">Pendiente</span></div><div class="rowitem"><span>Modo sin conexión</span><span class="tag">Preparado</span></div></div><div class="card span6"><h2>Copias de seguridad</h2><p class="muted small">Exporta los expedientes y espacios de trabajo guardados en este dispositivo.</p><div class="btnrow"><button class="btn" id="backupExport">Exportar copia JSON</button><button class="btn secondary" id="backupImport">Importar copia</button><input type="file" id="backupFile" accept="application/json" class="hidden"></div></div><div class="card span12"><h2>Conexión con Termux</h2><div class="notice warning">La PWA no ejecuta scripts locales directamente. La integración requerirá un puente local autenticado y limitado a operaciones permitidas; nunca se expondrá un terminal de comandos arbitrarios.</div><p class="muted small">Estado actual: interfaz preparada, puente todavía no implementado.</p></div></div>
+      <div class="grid">
+        <div class="card span6">
+          <h2>Preferencias</h2>
+          <div class="rowitem"><span>Almacenamiento local</span><span class="tag">Activo</span></div>
+          <div class="rowitem"><span>Conexión servidor local</span><span class="muted">Pendiente</span></div>
+          <div class="rowitem"><span>Modo sin conexión</span><span class="tag">Preparado</span></div>
+        </div>
+
+        <div class="card span6">
+          <h2>Copias de seguridad</h2>
+          <p class="muted small">
+            Exporta los expedientes y espacios de trabajo guardados en este dispositivo.
+          </p>
+          <div class="btnrow">
+            <button class="btn" id="backupExport">Exportar copia JSON</button>
+            <button class="btn secondary" id="backupImport">Importar copia</button>
+            <input type="file" id="backupFile" accept="application/json" class="hidden">
+          </div>
+        </div>
+
+        <div class="card span12">
+          <h2>Conexión con el servidor local</h2>
+          <div class="notice warning">
+            La PWA no ejecuta scripts locales directamente. La integración requerirá
+            un puente local autenticado y limitado a operaciones permitidas;
+            nunca se expondrá un terminal de comandos arbitrarios.
+          </div>
+          <p class="muted small">
+            Estado actual: interfaz preparada, puente todavía no implementado.
+          </p>
+        </div>
+      </div>
     </section>
-    <div class="footer-note">PRIVACY OSINT · V1.0 · Uso responsable: información pública y activos propios o autorizados.</div>
+
+    <div class="footer-note">
+      PRIVACY OSINT · V1.0 · Uso responsable: información pública
+      y activos propios o autorizados.
+    </div>
   </main>
 </div>
+
 <script src="app.js"></script>
 </body>
 </html>
